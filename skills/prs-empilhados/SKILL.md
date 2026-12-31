@@ -1,6 +1,6 @@
 ---
 name: prs-empilhados
-description: Trabalhar em PRs empilhados (stacked PRs) quando issues têm dependência entre si. Use ao planejar ou acompanhar uma cadeia de PRs em que cada um usa a branch do anterior como base, sem force push e sem merge sem autorização.
+description: Trabalhar em PRs empilhados (stacked PRs) quando issues têm dependência entre si. Use ao planejar ou acompanhar uma cadeia de PRs em que cada um usa a branch do anterior como base, sem force push. O merge de PR empilhado fica com o dono, direto na plataforma.
 ---
 
 # PRs empilhados
@@ -40,7 +40,7 @@ Se as issues são independentes, não empilhe: abra cada PR sobre a main.
 ## Passo 5: revisão e merge
 
 - Revisão e QA por PR, sempre no head exato. Uma mudança na base pede nova confirmação dos PRs que dependem dela.
-- Merge só com autorização explícita do dono, por head. Ordem: o primeiro da cadeia primeiro.
+- O merge de PR empilhado é feito pelo dono, direto na plataforma. Não peça autorização de merge, não mergeie e não pergunte ao dono se ele autoriza: a resposta é sempre que ele mesmo faz o merge. Ordem: o primeiro da cadeia primeiro.
 - Depois de mergear a base, troque a base do PR seguinte para `main` e atualize com merge a branch de origem, sem rebase.
 - Confirme o estado de cada PR depois do merge (`gh pr view <n> --json state,mergeCommit`).
 
@@ -49,6 +49,7 @@ Se as issues são independentes, não empilhe: abra cada PR sobre a main.
 - Abrir o PR de baixo antes de a base existir no remoto.
 - Reescrever a branch da base para "limpar" o histórico.
 - Mergear um PR da cadeia sem que os de cima tenham a base correta.
+- Pedir ao dono autorização de merge de PR empilhado: o dono não autoriza, ele mergeia direto na plataforma.
 - Dar como pronta uma issue cuja DoD depende de material que ainda não chegou: registre como parcial.
 
 ## Registro
